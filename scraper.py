@@ -20,6 +20,7 @@ except ImportError:
 
 def search_jobs(
     keywords: str,
+    country: str,
     location: str,
     sites: List[str] = None,
     results_wanted: int = 20,
@@ -54,7 +55,7 @@ def search_jobs(
         location=location,
         results_wanted=results_wanted,
         hours_old=hours_old,
-        country_indeed="Canada",         # Change if needed - make into list for supported countries 
+        country_indeed=country,         # Change if needed - make into list for supported countries 
         linkedin_fetch_description=True,  # Fetch full descriptions from LinkedIn
     )
 

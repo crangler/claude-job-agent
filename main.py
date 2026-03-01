@@ -31,6 +31,7 @@ def main():
     parser.add_argument("--sites", nargs="+", default=["linkedin", "indeed", "glassdoor"],
                         help="Job sites to search (default: linkedin indeed glassdoor)")
     parser.add_argument("--output", default="results", help="Output folder for results (default: ./results)")
+    parser.add_argument("--country", default="Canada", help="Country for Indeed searches (default: Canada)")
     args = parser.parse_args()
 
     # Validate resume file
@@ -50,6 +51,7 @@ def main():
     console.print(f"\n[bold cyan]Step 2/4:[/bold cyan] Searching for [bold]{args.keywords}[/bold] jobs in [bold]{args.location}[/bold]...")
     jobs = search_jobs(
         keywords=args.keywords,
+        country=args.country,
         location=args.location,
         sites=args.sites,
         results_wanted=args.results
