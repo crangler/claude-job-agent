@@ -1,8 +1,8 @@
 """
 Job Search Agent — Main Orchestrator
 Usage:
-    python main.py --keywords "data scientist" --location "New York" --resume resume.pdf
-    python main.py --keywords "software engineer" --location "Remote" --resume resume.pdf --top 5
+    python main.py --keywords "data scientist" --location "New York" --resume data\resume.pdf
+    python main.py --keywords "software engineer" --location "Remote" --resume data\resume.pdf --top 5
 """
 
 import argparse

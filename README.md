@@ -25,6 +25,8 @@ pip install -r requirements.txt
 
 ```bash
 # macOS / Linux
+# Optional - terminal outside virtual environment (e.g. .venv) for Claude usage
+# For this project add key to .env
 export ANTHROPIC_API_KEY="sk-ant-..."
 
 # Windows (PowerShell)
@@ -35,14 +37,14 @@ Get your key at: https://console.anthropic.com
 
 ### 3. Add your resume
 
-Place your resume PDF anywhere accessible, e.g. `resume.pdf` in this folder.
+Place your resume PDF in data folder that is excluded from repo. `resume.pdf` in `data` folder.
 
 ---
 
 ## Usage
 
 ```bash
-python main.py --keywords "data scientist" --location "New York" --resume resume.pdf
+python main.py --keywords "data scientist" --location "New York" --resume data/resume.pdf
 ```
 
 ### All Options
@@ -61,7 +63,7 @@ python main.py --keywords "data scientist" --location "New York" --resume resume
 
 ```bash
 # Search for remote ML engineer roles, generate top 3 cover letters
-python main.py --keywords "machine learning engineer" --location "Remote" --resume resume.pdf --top 3
+python main.py --keywords "machine learning engineer" --location "Remote" --resume data/resume.pdf --top 3
 
 # Search LinkedIn and Indeed for product manager jobs in SF, fetch 30 listings
 python main.py --keywords "product manager" --location "San Francisco" --resume resume.pdf --sites linkedin indeed --results 30
