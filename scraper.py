@@ -25,6 +25,7 @@ def search_jobs(
     sites: List[str] = None,
     results_wanted: int = 20,
     hours_old: int = 72,
+    is_remote: bool = False,
 ) -> List[Dict]:
     """
     Search for jobs across multiple job boards.
@@ -35,6 +36,7 @@ def search_jobs(
         sites: List of job sites to search. Options: linkedin, indeed, glassdoor, zip_recruiter, google
         results_wanted: Number of job results to fetch
         hours_old: Only return jobs posted within this many hours
+        is_remote: Filter for remote positions only
 
     Returns:
         List of job dicts with keys: title, company, location, description, job_url, date_posted
@@ -55,7 +57,8 @@ def search_jobs(
         location=location,
         results_wanted=results_wanted,
         hours_old=hours_old,
-        country_indeed=country,         # Change if needed - make into list for supported countries 
+        is_remote=is_remote,
+        country_indeed=country,         # Change if needed - make into list for supported countries
         linkedin_fetch_description=True,  # Fetch full descriptions from LinkedIn
     )
 
