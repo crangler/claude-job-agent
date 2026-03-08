@@ -1,3 +1,8 @@
+>[!NOTE]
+>This branch is the first iteration that was primarily generated using Claude Code.
+>It uses command line arugments and has no UI.
+>Keeping for reference.
+
 # 🤖 Personal Job Search Agent
 
 An AI-powered job search agent that scrapes listings, scores them against your resume, and writes tailored cover letters — all from one command.
