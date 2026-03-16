@@ -9,6 +9,7 @@ Install: pip install jobspy
 
 from typing import List, Dict
 import pandas as pd
+import math
 
 # jobspy is the key library here
 try:
@@ -141,7 +142,6 @@ def _safe_str(value) -> str:
     if value is None:
         return ""
     try:
-        import math
         if isinstance(value, float) and math.isnan(value):
             return ""
     except Exception:

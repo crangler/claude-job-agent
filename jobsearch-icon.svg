@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" width="256" height="256">
+  <defs>
+    <clipPath id="rounded">
+      <rect width="256" height="256" rx="46" ry="46"/>
+    </clipPath>
+  </defs>
+
+  <!-- Blue background -->
+  <rect width="256" height="256" rx="46" ry="46" fill="#1e64dc"/>
+
+  <!-- Magnifying glass (white) -->
+  <g clip-path="url(#rounded)">
+    <!-- Lens ring -->
+    <circle cx="108" cy="108" r="62" fill="none" stroke="white" stroke-width="22"/>
+    <!-- Handle -->
+    <line x1="154" y1="154" x2="210" y2="210"
+          stroke="white" stroke-width="24" stroke-linecap="round"/>
+  </g>
+</svg>
