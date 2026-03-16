@@ -16,13 +16,14 @@ from PyQt6.QtWidgets import (
 )
 from PyQt6.QtCore import Qt, QThread, pyqtSignal, QUrl
 from PyQt6.QtGui import QDesktopServices, QAction, QIcon
-
+'''
 try:
     import markdown as md_lib
     MARKDOWN_AVAILABLE = True
 except ImportError:
     MARKDOWN_AVAILABLE = False
-
+'''
+import markdown as md_lib
 from scraper import search_jobs
 from job_editor import JobEditorDialog
 from dialogs import PreferencesDialog, ClaudeApiTesterDialog
@@ -91,8 +92,12 @@ class JobSearchApp(QMainWindow):
     def _build_menu(self):
         mb = self.menuBar()
 
+        if mb is None: return
+
         # File menu
         file_menu = mb.addMenu("File")
+
+        if file_menu is None: return
 
         open_action = QAction("Open…", self)
         open_action.setShortcut("Ctrl+O")
@@ -128,6 +133,8 @@ class JobSearchApp(QMainWindow):
         # Tools menu
         tools_menu = mb.addMenu("Tools")
 
+        if tools_menu is None: return
+
         api_tester_action = QAction("Claude API Tester", self)
         api_tester_action.triggered.connect(self._open_api_tester)
         tools_menu.addAction(api_tester_action)
@@ -143,12 +150,16 @@ class JobSearchApp(QMainWindow):
         # Edit menu
         edit_menu = mb.addMenu("Edit")
 
+        if edit_menu is None: return
+
         prefs_action = QAction("Preferences", self)
         prefs_action.triggered.connect(self._open_preferences)
         edit_menu.addAction(prefs_action)
 
         # About menu
         about_menu = mb.addMenu("About")
+
+        if about_menu is None: return
 
         jobspy_action = QAction("Python-Jobspy", self)
         jobspy_action.triggered.connect(self._on_about_jobspy)
@@ -301,10 +312,9 @@ built with **PyQt6** and powered by the [python-jobspy](https://pypi.org/project
         browser.anchorClicked.connect(
             lambda url: QDesktopServices.openUrl(QUrl(url.toString()))
         )
-        if MARKDOWN_AVAILABLE:
-            browser.setHtml(md_lib.markdown(about_md, extensions=["extra", "tables"]))
-        else:
-            browser.setPlainText(about_md)
+        
+        browser.setHtml(md_lib.markdown(about_md, extensions=["extra", "tables"]))
+       
         layout.addWidget(browser)
 
         close_btn = QPushButton("Close")
@@ -606,12 +616,18 @@ built with **PyQt6** and powered by the [python-jobspy](https://pypi.org/project
         self.table = QTableWidget()
         self.table.setColumnCount(len(RESULT_COLUMNS))
         self.table.setHorizontalHeaderLabels([col[1] for col in RESULT_COLUMNS])
-        self.table.horizontalHeader().setSectionResizeMode(QHeaderView.ResizeMode.ResizeToContents)
+        h_header = self.table.horizontalHeader()
+        if h_header is not None:
+            h_header.setSectionResizeMode(QHeaderView.ResizeMode.ResizeToContents)
         self.table.setSelectionBehavior(QTableWidget.SelectionBehavior.SelectRows)
         self.table.setEditTriggers(QTableWidget.EditTrigger.NoEditTriggers)
         self.table.setAlternatingRowColors(True)
-        self.table.verticalHeader().setVisible(False)
-        self.table.selectionModel().currentRowChanged.connect(self._on_row_changed)
+        v_header = self.table.verticalHeader()
+        if v_header is not None:
+            v_header.setVisible(False)
+        model = self.table.selectionModel()
+        if model is not None:
+            model.currentRowChanged.connect(self._on_row_changed)
         self.table.setContextMenuPolicy(Qt.ContextMenuPolicy.CustomContextMenu)
         self.table.customContextMenuRequested.connect(self._on_table_context_menu)
         splitter.addWidget(self.table)
@@ -733,7 +749,9 @@ built with **PyQt6** and powered by the [python-jobspy](https://pypi.org/project
         save_action.triggered.connect(lambda: self._open_job_editor(job))
         menu.addAction(save_action)
 
-        menu.exec(self.table.viewport().mapToGlobal(pos))
+        viewport = self.table.viewport()
+        if viewport is not None:
+            menu.exec(viewport.mapToGlobal(pos))
 
     def _open_job_editor(self, job: Dict):
         dlg = JobEditorDialog(self)
@@ -766,9 +784,11 @@ built with **PyQt6** and powered by the [python-jobspy](https://pypi.org/project
 
     def _refresh_description(self):
         """Re-render when the format combo changes."""
-        rows = self.table.selectionModel().selectedRows()
-        if rows and rows[0].row() < len(self._jobs):
-            self._render_description(self._jobs[rows[0].row()])
+        model = self.table.selectionModel()
+        if model is not None:
+            rows = model.selectedRows()
+            if rows and rows[0].row() < len(self._jobs):
+                self._render_description(self._jobs[rows[0].row()])
 
     def _render_description(self, job: Dict):
         desc = job.get("description", "")
@@ -783,7 +803,7 @@ built with **PyQt6** and powered by the [python-jobspy](https://pypi.org/project
         if fmt == "html":
             body = desc if desc else "<i>No description available.</i>"
         else:
-            if MARKDOWN_AVAILABLE and desc:
+            if md_lib in sys.modules and desc:
                 body = md_lib.markdown(desc, extensions=["extra", "nl2br"])
             elif desc:
                 body = desc.replace("\n", "<br>")
